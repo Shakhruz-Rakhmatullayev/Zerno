@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZERNO — restaurant of Central Asian cuisine">
+  <title>ZERNO — Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">ZER<span>NO</span></a>
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero" style="background-image: url('images/hall.jpg');">
+      <div>
+        <span class="eyebrow">Look Inside</span>
+        <h1>Gallery</h1>
+        <p>Our food, our halls and the moments with our guests.</p>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY GRID ===== -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Photos</span>
+          <h2>Moments at ZERNO</h2>
+          <p>Click on any photo to see it bigger. Use the arrows or the ← → keys to browse.</p>
+        </div>
+
+        <div class="gallery">
+          <a href="images/dining.jpg" class="gallery__item gallery__item--big">
+            <img src="images/dining.jpg" alt="Dinner for two">
+            <span class="gallery__caption"><small>Dining</small>Dinner for two</span>
+          </a>
+          <a href="images/hall.jpg" class="gallery__item">
+            <img src="images/hall.jpg" alt="Main hall">
+            <span class="gallery__caption"><small>Interior</small>Main hall</span>
+          </a>
+          <a href="images/plov.jpg" class="gallery__item">
+            <img src="images/plov.jpg" alt="Plov from the kazan">
+            <span class="gallery__caption"><small>Food</small>Plov from the kazan</span>
+          </a>
+          <a href="images/terrace.jpg" class="gallery__item">
+            <img src="images/terrace.jpg" alt="Summer terrace">
+            <span class="gallery__caption"><small>Interior</small>Summer terrace</span>
+          </a>
+          <a href="images/chef.jpg" class="gallery__item">
+            <img src="images/chef.jpg" alt="Our chef at work">
+            <span class="gallery__caption"><small>Kitchen</small>Our chef at work</span>
+          </a>
+          <a href="images/shashlik.jpg" class="gallery__item gallery__item--big">
+            <img src="images/shashlik.jpg" alt="Shashlik on charcoal">
+            <span class="gallery__caption"><small>Food</small>Shashlik on charcoal</span>
+          </a>
+          <a href="images/interior.jpg" class="gallery__item">
+            <img src="images/interior.jpg" alt="Evening hall">
+            <span class="gallery__caption"><small>Interior</small>Evening hall</span>
+          </a>
+          <a href="images/feast.jpg" class="gallery__item">
+            <img src="images/feast.jpg" alt="Table for friends">
+            <span class="gallery__caption"><small>Food</small>Table for friends</span>
+          </a>
+          <a href="images/lemonade.jpg" class="gallery__item">
+            <img src="images/lemonade.jpg" alt="Homemade lemonade">
+            <span class="gallery__caption"><small>Drinks</small>Homemade lemonade</span>
+          </a>
+          <a href="images/kazan.jpg" class="gallery__item">
+            <img src="images/kazan.jpg" alt="Kazan dishes">
+            <span class="gallery__caption"><small>Food</small>Kazan dishes</span>
+          </a>
+          <a href="images/tea.jpg" class="gallery__item gallery__item--wide">
+            <img src="images/tea.jpg" alt="Traditional tea">
+            <span class="gallery__caption"><small>Drinks</small>Traditional tea</span>
+          </a>
+          <a href="images/steak.jpg" class="gallery__item gallery__item--wide">
+            <img src="images/steak.jpg" alt="Grilled steak">
+            <span class="gallery__caption"><small>Food</small>Grilled steak</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LIGHTBOX SLIDER (one window for all photos — js/gallery.js) ===== -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close photo">&times;</button>
+      <button type="button" class="lightbox__arrow lightbox__arrow--prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+      <figure>
+        <img id="lightbox-image" src="images/dining.jpg" alt="Dinner for two">
+        <figcaption id="lightbox-caption">Dinner for two</figcaption>
+        <p class="lightbox__counter" id="lightbox-counter">1 / 12</p>
+      </figure>
+      <button type="button" class="lightbox__arrow lightbox__arrow--next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <!-- ===== INSTAGRAM BANNER ===== -->
+    <section class="insta">
+      <div class="container">
+        <h2>Share Your Moments</h2>
+        <p>Tag us <strong>@zerno.restaurant</strong> on Instagram and your photo can appear here!</p>
+        <a href="#" class="btn btn--outline">Follow Us</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo">ZER<span>NO</span></a>
+        <p>Restaurant of Central Asian cuisine. Traditional recipes, warm hospitality and the taste of the Silk Road.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <ul>
+          <li>Mon – Thu: 10:00 – 23:00</li>
+          <li>Fri – Sun: 10:00 – 01:00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>12 Abay Avenue, Almaty</li>
+          <li><a href="tel:+77000000000">+7 700 000 00 00</a></li>
+          <li><a href="mailto:hello@zerno.kz">hello@zerno.kz</a></li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 ZERNO Restaurant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top button (shown by js/common.js) -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+</body>
+</html>

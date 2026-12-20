@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZERNO — restaurant of Central Asian cuisine">
+  <title>ZERNO — Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">ZER<span>NO</span></a>
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero" style="background-image: url('images/terrace.jpg');">
+      <div>
+        <span class="eyebrow">We Are Waiting for You</span>
+        <h1>Contact &amp; Booking</h1>
+        <p>Reserve a table or ask us anything.</p>
+      </div>
+    </section>
+
+    <!-- ===== INFO CARDS ===== -->
+    <section class="section section--white">
+      <div class="container info-cards">
+        <div class="info-card">
+          <div class="info-card__icon">📍</div>
+          <h3>Address</h3>
+          <p>12 Abay Avenue,<br>Almaty, Kazakhstan</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card__icon">📞</div>
+          <h3>Phone</h3>
+          <p><a href="tel:+77000000000">+7 700 000 00 00</a></p>
+        </div>
+        <div class="info-card">
+          <div class="info-card__icon">✉️</div>
+          <h3>Email</h3>
+          <p><a href="mailto:hello@zerno.kz">hello@zerno.kz</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOOKING FORM + HOURS ===== -->
+    <section class="section">
+      <div class="container booking">
+        <form class="form" id="booking-form" action="#" method="post" novalidate>
+          <h2>Book a Table</h2>
+          <p class="form__note">Fill in the form and we will call you back to confirm.</p>
+
+          <!-- success message: shown by js/contact.js -->
+          <p class="form__success" id="form-success" role="status" hidden></p>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="name">Full name *</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+              <p class="form__error" id="name-error"></p>
+            </div>
+            <div class="form__group">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 7__ ___ __ __" required>
+              <p class="form__error" id="phone-error"></p>
+            </div>
+          </div>
+
+          <div class="form__group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com">
+            <p class="form__error" id="email-error"></p>
+          </div>
+
+          <div class="form__row">
+            <div class="form__group">
+              <label for="date">Date *</label>
+              <input type="date" id="date" name="date" required>
+              <p class="form__error" id="date-error"></p>
+            </div>
+            <div class="form__group">
+              <label for="time">Time *</label>
+              <input type="time" id="time" name="time" min="10:00" max="23:00" required>
+              <p class="form__error" id="time-error"></p>
+            </div>
+            <div class="form__group">
+              <label for="guests">Guests *</label>
+              <select id="guests" name="guests" required>
+                <option value="">Choose</option>
+                <option value="1-2">1 – 2</option>
+                <option value="3-4">3 – 4</option>
+                <option value="5-8">5 – 8</option>
+                <option value="9+">9 or more</option>
+              </select>
+              <p class="form__error" id="guests-error"></p>
+            </div>
+          </div>
+
+          <fieldset class="form__group">
+            <legend>Where would you like to sit?</legend>
+            <div class="form__options">
+              <label class="option"><input type="radio" name="place" value="hall" checked> Main hall</label>
+              <label class="option"><input type="radio" name="place" value="terrace"> Terrace</label>
+              <label class="option"><input type="radio" name="place" value="vip"> VIP room</label>
+            </div>
+          </fieldset>
+
+          <div class="form__group">
+            <label for="message">Special request</label>
+            <textarea id="message" name="message" rows="4" maxlength="300" placeholder="Birthday, allergies, high chair for a child..."></textarea>
+            <p class="form__counter" id="message-counter">0 / 300</p>
+          </div>
+
+          <label class="option form__agree">
+            <input type="checkbox" id="agree" name="agree" required> I agree to the processing of my personal data *
+          </label>
+          <p class="form__error" id="agree-error"></p>
+
+          <button type="submit" class="btn form__submit">Send Request</button>
+        </form>
+
+        <aside class="hours">
+          <h2>Opening Hours</h2>
+          <table class="hours-table">
+            <tbody>
+              <tr><th scope="row">Monday</th><td>10:00 – 23:00</td></tr>
+              <tr><th scope="row">Tuesday</th><td>10:00 – 23:00</td></tr>
+              <tr><th scope="row">Wednesday</th><td>10:00 – 23:00</td></tr>
+              <tr><th scope="row">Thursday</th><td>10:00 – 23:00</td></tr>
+              <tr><th scope="row">Friday</th><td>10:00 – 01:00</td></tr>
+              <tr><th scope="row">Saturday</th><td>10:00 – 01:00</td></tr>
+              <tr><th scope="row">Sunday</th><td>10:00 – 01:00</td></tr>
+            </tbody>
+          </table>
+          <p class="hours__note">Kitchen closes 30 minutes before closing time.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== MAP ===== -->
+    <section class="map">
+      <iframe
+        src="https://maps.google.com/maps?q=Abay%20Avenue%2C%20Almaty&z=15&output=embed"
+        title="ZERNO location on the map"
+        loading="lazy"
+        allowfullscreen></iframe>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo">ZER<span>NO</span></a>
+        <p>Restaurant of Central Asian cuisine. Traditional recipes, warm hospitality and the taste of the Silk Road.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <ul>
+          <li>Mon – Thu: 10:00 – 23:00</li>
+          <li>Fri – Sun: 10:00 – 01:00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>12 Abay Avenue, Almaty</li>
+          <li><a href="tel:+77000000000">+7 700 000 00 00</a></li>
+          <li><a href="mailto:hello@zerno.kz">hello@zerno.kz</a></li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 ZERNO Restaurant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top button (shown by js/common.js) -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+</body>
+</html>

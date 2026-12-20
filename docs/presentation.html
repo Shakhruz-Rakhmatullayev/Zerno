@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZERNO — Final Project Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --green: #3e5c45; --green-dark: #2b4232; --gold: #d4a24c; --forest: #1a221d;
+    --ivory: #f7f3ea; --text: #2f3631; --muted: #6f7a70; --border: #e6dfcf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", Arial, sans-serif; color: var(--text); background: #ccc; }
+  .slide {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    padding: 64px 80px; background: var(--ivory); page-break-after: always;
+  }
+  .slide:last-child { page-break-after: auto; }
+  h1, h2 { font-family: "Playfair Display", Georgia, serif; color: var(--forest); line-height: 1.1; }
+  h2 { font-size: 46px; margin-bottom: 28px; }
+  .eyebrow { display: block; margin-bottom: 14px; color: var(--gold); font-size: 15px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+  .num { position: absolute; right: 48px; bottom: 32px; color: var(--muted); font-size: 14px; }
+  .logo { font-family: "Playfair Display", serif; font-weight: 700; letter-spacing: 8px; }
+  .logo span { color: var(--gold); }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 0.9em; background: rgba(62,92,69,.1); color: var(--green-dark); padding: 2px 6px; border-radius: 5px; }
+
+  /* slide 1 */
+  .title { background: linear-gradient(110deg, rgba(26,34,29,.94), rgba(26,34,29,.6)), url("../public/images/shashlik.jpg") center/cover; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .title .logo { font-size: 96px; color: #fff; margin-bottom: 18px; }
+  .title p.lead { font-size: 28px; max-width: 760px; color: #ece8dc; line-height: 1.4; margin-bottom: 40px; }
+  .team { display: flex; gap: 14px; flex-wrap: wrap; }
+  .team span { padding: 8px 18px; border: 1px solid rgba(255,255,255,.3); border-radius: 50px; font-size: 18px; color: #fff; }
+  .title .meta { margin-top: 28px; color: #a9b3a8; font-size: 16px; }
+
+  /* demo steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 12px; }
+  .step { background: #fff; border-radius: 14px; padding: 28px 24px; box-shadow: 0 6px 20px rgba(26,34,29,.08); border-top: 5px solid var(--green); }
+  .step b { display: block; font-family: "Playfair Display", serif; font-size: 40px; color: var(--gold); margin-bottom: 10px; }
+  .step h3 { font-size: 21px; color: var(--forest); margin-bottom: 8px; }
+  .step p { font-size: 16px; color: var(--muted); line-height: 1.5; }
+  .note { margin-top: 30px; font-size: 18px; color: var(--muted); }
+
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: center; margin-bottom: 30px; }
+  .box { background: #fff; border-radius: 14px; padding: 20px 22px; text-align: center; box-shadow: 0 6px 20px rgba(26,34,29,.08); }
+  .box h3 { font-size: 21px; color: var(--forest); margin-bottom: 6px; }
+  .box p { font-size: 15px; color: var(--muted); }
+  .box.server { border: 2px solid var(--green); }
+  .arrow { text-align: center; color: var(--green); font-size: 13px; font-weight: 600; }
+  .arrow::before { content: "⇄"; display: block; font-size: 30px; }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; background: #fff; border-radius: 12px; overflow: hidden; }
+  th { background: var(--forest); color: #fff; text-align: left; padding: 11px 18px; font-weight: 600; }
+  td { padding: 10px 18px; border-bottom: 1px solid var(--border); }
+  td:first-child { font-weight: 700; color: var(--green); width: 110px; }
+
+  /* tables slide */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .tbl { background: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 6px 20px rgba(26,34,29,.08); }
+  .tbl h3 { font-family: "SF Mono", Menlo, monospace; font-size: 24px; color: var(--green-dark); margin-bottom: 4px; }
+  .tbl .sub { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  .tbl ul { list-style: none; font-size: 16px; }
+  .tbl li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+  .tbl li span:last-child { color: var(--muted); font-family: "SF Mono", Menlo, monospace; font-size: 14px; text-align: right; }
+
+  /* quality list */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 40px; }
+  .item h3 { font-size: 22px; color: var(--forest); margin-bottom: 6px; }
+  .item p { font-size: 17px; color: var(--muted); line-height: 1.5; }
+
+  /* closing */
+  .closing { background: var(--forest); color: #ece8dc; }
+  .closing h2 { color: #fff; }
+  .closing .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .closing h3 { color: var(--gold); font-size: 22px; margin-bottom: 14px; }
+  .closing li { font-size: 20px; line-height: 1.5; margin: 0 0 10px 22px; }
+  .closing .thanks { position: absolute; left: 80px; bottom: 56px; font-family: "Playfair Display", serif; font-size: 34px; color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- 1 · The idea (30 s) -->
+<section class="slide title">
+  <span class="eyebrow">Final project · CSS 2001</span>
+  <div class="logo">ZER<span>NO</span></div>
+  <p class="lead">The website of a Central Asian restaurant: guests browse the menu and book a table online, staff manage dishes and bookings on an admin page.</p>
+  <div class="team"><span>Shakhruz</span><span>Kairat</span><span>Altynbek</span><span>Bekbol</span><span>Zhadyra</span></div>
+  <p class="meta">HTML · CSS · vanilla JavaScript · Node.js + Express · PostgreSQL</p>
+</section>
+
+<!-- 2 · Live demo (2 min 30 s) -->
+<section class="slide">
+  <span class="eyebrow">Live demo · localhost:3000</span>
+  <h2>What we will show</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Menu from the database</h3><p>12 dishes load with <code>fetch("/api/dishes")</code>. Search, filter, sort and details still work.</p></div>
+    <div class="step"><b>2</b><h3>Booking form</h3><p>Sent once wrong → messages and a <code>400</code> from the server. Sent once right → “Booking #… is saved”.</p></div>
+    <div class="step"><b>3</b><h3>Admin page</h3><p>The new booking appears in the list, read from the <code>bookings</code> table.</p></div>
+    <div class="step"><b>4</b><h3>Add a dish</h3><p>Added on the admin page → it appears on the Menu page. Still there after a server restart.</p></div>
+  </div>
+  <p class="note">Every Midterm 2 feature keeps working: burger, dark theme, FAQ, slider, modal, counter.</p>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 · Under the hood: routes -->
+<section class="slide">
+  <span class="eyebrow">Under the hood</span>
+  <h2>One server, five routes</h2>
+  <div class="arch">
+    <div class="box"><h3>Browser</h3><p>public/ — HTML, CSS, JS<br><code>fetch</code> + async/await</p></div>
+    <div class="arrow">JSON</div>
+    <div class="box server"><h3>Node.js + Express</h3><p>server.js · validation<br>status codes</p></div>
+    <div class="arrow">SQL $1, $2</div>
+    <div class="box"><h3>PostgreSQL</h3><p>database “zerno”<br>dishes · bookings</p></div>
+  </div>
+  <table>
+    <tr><th>Method</th><th>Route</th><th>What it does</th><th>Answer</th></tr>
+    <tr><td>GET</td><td><code>/api/dishes</code></td><td>all menu cards</td><td>200</td></tr>
+    <tr><td>POST</td><td><code>/api/dishes</code></td><td>add a dish (admin)</td><td>201 / 400</td></tr>
+    <tr><td>DELETE</td><td><code>/api/dishes/:id</code></td><td>delete a dish (admin)</td><td>204 / 404</td></tr>
+    <tr><td>POST</td><td><code>/api/bookings</code></td><td>save a booking from the form</td><td>201 / 400</td></tr>
+    <tr><td>GET</td><td><code>/api/bookings</code></td><td>list bookings (admin)</td><td>200</td></tr>
+  </table>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 · Under the hood: tables -->
+<section class="slide">
+  <span class="eyebrow">Under the hood</span>
+  <h2>Two tables</h2>
+  <div class="two">
+    <div class="tbl">
+      <h3>dishes</h3><p class="sub">the menu cards · 12 real rows in seed.sql</p>
+      <ul>
+        <li><span>id</span><span>SERIAL PRIMARY KEY</span></li>
+        <li><span>name</span><span>VARCHAR(100) NOT NULL</span></li>
+        <li><span>category</span><span>VARCHAR(30) CHECK IN (…)</span></li>
+        <li><span>price</span><span>INTEGER CHECK (price &gt; 0)</span></li>
+        <li><span>image, weight, tag</span><span>VARCHAR</span></li>
+        <li><span>description, details</span><span>TEXT</span></li>
+        <li><span>created_at</span><span>TIMESTAMP DEFAULT NOW()</span></li>
+      </ul>
+    </div>
+    <div class="tbl">
+      <h3>bookings</h3><p class="sub">what visitors send with the form</p>
+      <ul>
+        <li><span>id</span><span>SERIAL PRIMARY KEY</span></li>
+        <li><span>name, phone, email</span><span>VARCHAR NOT NULL</span></li>
+        <li><span>booking_date</span><span>DATE NOT NULL</span></li>
+        <li><span>booking_time</span><span>TIME 10:00–23:00</span></li>
+        <li><span>guests, place</span><span>VARCHAR CHECK IN (…)</span></li>
+        <li><span>message</span><span>TEXT ≤ 300 chars</span></li>
+        <li><span>created_at</span><span>TIMESTAMP DEFAULT NOW()</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 · Safe and correct -->
+<section class="slide">
+  <span class="eyebrow">Under the hood</span>
+  <h2>Safe and correct</h2>
+  <div class="grid2">
+    <div class="item"><h3>Placeholders in every query</h3><p><code>WHERE id = $1</code> — visitor text is sent apart from the SQL, so it can never change the command (no SQL injection).</p></div>
+    <div class="item"><h3>The server checks again</h3><p>Empty name, bad phone, past date or a price ≤ 0 → <code>400 { "error": "…" }</code>, even if someone skips the browser check.</p></div>
+    <div class="item"><h3>Password only in .env</h3><p>Settings come from <code>process.env</code>. <code>.env</code> and <code>node_modules/</code> are in <code>.gitignore</code>; GitHub has <code>.env.example</code>.</p></div>
+    <div class="item"><h3>Clear errors</h3><p>Database problems go to the terminal with <code>console.error</code>; the visitor gets a short <code>500</code> message. Visitor text is shown with <code>textContent</code>.</p></div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 · Closing (30 s) -->
+<section class="slide closing">
+  <span class="eyebrow">Closing</span>
+  <h2>What we learned</h2>
+  <div class="cols">
+    <div>
+      <h3>The hardest part</h3>
+      <ul>
+        <li>Connecting all three parts: browser, server and database</li>
+        <li>Checking the same data twice — in the browser and on the server</li>
+        <li>Dates and time zones between JavaScript and PostgreSQL</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What we learned</h3>
+      <ul>
+        <li>How a request travels: fetch → route → SQL → JSON → page</li>
+        <li>Status codes, async/await and why we check response.ok</li>
+        <li>Keeping secrets out of GitHub and stopping SQL injection</li>
+      </ul>
+    </div>
+  </div>
+  <p class="thanks">Thank you! Questions?</p>
+</section>
+
+</body>
+</html>

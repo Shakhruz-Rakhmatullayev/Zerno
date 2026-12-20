@@ -1,0 +1,17 @@
+{
+  "name": "zerno-restaurant",
+  "version": "1.0.0",
+  "description": "ZERNO — restaurant website with a Node.js + Express server and a PostgreSQL database",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "psql -d zerno -f database/schema.sql -f database/seed.sql"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "pg": "^8.13.1"
+  }
+}

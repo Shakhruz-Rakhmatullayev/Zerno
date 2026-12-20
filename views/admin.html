@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ZERNO — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (same as the other pages; "Admin" is NOT in the public menu) ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">ZER<span>NO</span></a>
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin">
+    <div class="container">
+      <div class="admin__intro">
+        <div class="admin__top">
+          <span class="eyebrow">Staff only</span>
+          <button type="button" class="btn btn--small" id="logout">Log Out</button>
+        </div>
+        <h1>Admin Panel</h1>
+        <p>Bookings from the website, and the dishes on the menu. Everything here comes from the database.</p>
+      </div>
+
+      <!-- ===== BLOCK 1: bookings sent by visitors (js/admin.js) ===== -->
+      <section class="admin-card" aria-labelledby="bookings-title">
+        <div class="admin-card__head">
+          <h2 id="bookings-title">Table Bookings <span class="admin-count" id="bookings-count"></span></h2>
+          <button type="button" class="btn btn--small" id="bookings-refresh">Refresh</button>
+        </div>
+        <p class="admin-status" id="bookings-status">Loading bookings…</p>
+        <div class="table-wrapper">
+          <table class="admin-table" id="bookings-table" hidden>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Date &amp; time</th>
+                <th scope="col">Guests</th>
+                <th scope="col">Place</th>
+                <th scope="col">Request</th>
+                <th scope="col">Sent</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="admin__grid">
+        <!-- ===== BLOCK 2: add a dish (js/admin.js) ===== -->
+        <section class="admin-card" aria-labelledby="add-title">
+          <h2 id="add-title">Add a Dish</h2>
+          <form class="form admin-form" id="dish-form" novalidate>
+            <p class="form__success" id="dish-form-status" role="status" hidden></p>
+
+            <div class="form__group">
+              <label for="dish-name">Name *</label>
+              <input type="text" id="dish-name" name="name" maxlength="100" placeholder="e.g. Beshbarmak" required>
+            </div>
+
+            <div class="form__row">
+              <div class="form__group">
+                <label for="dish-category">Category *</label>
+                <select id="dish-category" name="category" required>
+                  <option value="">Choose</option>
+                  <option value="starters">Starters</option>
+                  <option value="mains">Main Dishes</option>
+                  <option value="grill">Grill</option>
+                  <option value="drinks">Drinks</option>
+                </select>
+              </div>
+              <div class="form__group">
+                <label for="dish-price">Price, ₸ *</label>
+                <input type="number" id="dish-price" name="price" min="1" step="1" placeholder="3500" required>
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label for="dish-description">Short description *</label>
+              <input type="text" id="dish-description" name="description" placeholder="One line for the card" required>
+            </div>
+
+            <div class="form__group">
+              <label for="dish-details">Details (for the “Details” window)</label>
+              <textarea id="dish-details" name="details" rows="3" placeholder="A few sentences about the dish"></textarea>
+            </div>
+
+            <div class="form__row">
+              <div class="form__group">
+                <label for="dish-weight">Portion</label>
+                <input type="text" id="dish-weight" name="weight" placeholder="400 g">
+              </div>
+              <div class="form__group">
+                <label for="dish-tag">Tag</label>
+                <select id="dish-tag" name="tag">
+                  <option value="">None</option>
+                  <option value="Hit">Hit</option>
+                  <option value="New">New</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label for="dish-image">Photo</label>
+              <select id="dish-image" name="image">
+                <option value="images/dishes.jpg">dishes.jpg</option>
+                <option value="images/plov.jpg">plov.jpg</option>
+                <option value="images/lagman.jpg">lagman.jpg</option>
+                <option value="images/samsa.jpg">samsa.jpg</option>
+                <option value="images/shashlik.jpg">shashlik.jpg</option>
+                <option value="images/steak.jpg">steak.jpg</option>
+                <option value="images/ribs.jpg">ribs.jpg</option>
+                <option value="images/feast.jpg">feast.jpg</option>
+                <option value="images/salad-green.jpg">salad-green.jpg</option>
+                <option value="images/salad-bowl.jpg">salad-bowl.jpg</option>
+                <option value="images/kazan.jpg">kazan.jpg</option>
+                <option value="images/lemonade.jpg">lemonade.jpg</option>
+                <option value="images/tea.jpg">tea.jpg</option>
+                <option value="images/chef.jpg">chef.jpg</option>
+                <option value="images/dining.jpg">dining.jpg</option>
+                <option value="images/friends.jpg">friends.jpg</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn form__submit">Add Dish</button>
+          </form>
+        </section>
+
+        <!-- ===== BLOCK 3: all dishes with a Delete button (js/admin.js) ===== -->
+        <section class="admin-card" aria-labelledby="dishes-title">
+          <h2 id="dishes-title">Dishes on the Menu <span class="admin-count" id="dishes-count"></span></h2>
+          <p class="admin-status" id="dishes-status">Loading dishes…</p>
+          <ul class="admin-dishes" id="dishes-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scroll-to-top button (shown by js/common.js) -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ZERNO — Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (same as the other pages; "Admin" is NOT in the public menu) ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">ZER<span>NO</span></a>
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin">
+    <div class="container">
+      <form class="form login" id="login-form" novalidate>
+        <span class="eyebrow">Staff only</span>
+        <h1>Admin Login</h1>
+        <p class="form__note">Log in to see the bookings and change the menu.</p>
+        <p class="form__success form__success--error" id="login-status" role="alert" hidden></p>
+
+        <div class="form__group">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        </div>
+
+        <div class="form__group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn form__submit">Log In</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Scroll-to-top button (shown by js/common.js) -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+</body>
+</html>

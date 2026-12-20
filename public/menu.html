@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZERNO — restaurant of Central Asian cuisine">
+  <title>ZERNO — Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">ZER<span>NO</span></a>
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" class="active">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero" style="background-image: url('images/kazan.jpg');">
+      <div>
+        <span class="eyebrow">Eat Well, Live Well</span>
+        <h1>Our Menu</h1>
+        <p>Traditional dishes cooked with love and real spices.</p>
+      </div>
+    </section>
+
+    <!-- ===== DISHES — the cards are NOT written here.
+         js/menu.js loads them from the server (/api/dishes) and builds them ===== -->
+    <section id="dishes" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">From the Kazan &amp; the Grill</span>
+          <h2>Our Dishes</h2>
+          <p>Search by name, choose a category or sort by price. Click “Details” to learn more about a dish.</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <input type="search" id="menu-search" class="menu-search" placeholder="Search dishes, e.g. plov" aria-label="Search dishes">
+
+          <div class="menu-filters" id="menu-filters">
+            <button type="button" class="filter-btn active" data-category="all">All</button>
+            <button type="button" class="filter-btn" data-category="starters">Starters</button>
+            <button type="button" class="filter-btn" data-category="mains">Main Dishes</button>
+            <button type="button" class="filter-btn" data-category="grill">Grill</button>
+            <button type="button" class="filter-btn" data-category="drinks">Drinks</button>
+          </div>
+
+          <label class="menu-sort" for="menu-sort">Sort by
+            <select id="menu-sort">
+              <option value="default">Popular</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name-asc">Name: A – Z</option>
+              <option value="name-desc">Name: Z – A</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="menu-status" id="menu-status">Loading the menu…</p>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== DRINKS (table) ===== -->
+    <section id="drinks" class="section section--white">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Tea &amp; More</span>
+          <h2>All Drinks</h2>
+        </div>
+
+        <div class="drinks">
+          <img src="images/tea.jpg" alt="Tea in a glass cup" class="drinks__image">
+
+          <div class="table-wrapper">
+            <table class="drinks-table">
+              <caption>Prices in tenge (₸)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Drink</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Green tea</td>
+                  <td>Teapot</td>
+                  <td>800 ₸</td>
+                </tr>
+                <tr>
+                  <td>Black tea with lemon</td>
+                  <td>Teapot</td>
+                  <td>800 ₸</td>
+                </tr>
+                <tr>
+                  <td>Navat tea with spices</td>
+                  <td>Teapot</td>
+                  <td>1 200 ₸</td>
+                </tr>
+                <tr>
+                  <td>Homemade lemonade</td>
+                  <td>1 L</td>
+                  <td>1 900 ₸</td>
+                </tr>
+                <tr>
+                  <td>Ayran</td>
+                  <td>0.5 L</td>
+                  <td>700 ₸</td>
+                </tr>
+                <tr>
+                  <td>Fresh juice</td>
+                  <td>0.3 L</td>
+                  <td>1 300 ₸</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== DISH MODAL (opened by js/menu.js) ===== -->
+  <div class="modal" id="dish-modal" aria-hidden="true">
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal__close" id="modal-close" aria-label="Close details">&times;</button>
+      <img id="modal-image" src="images/plov.jpg" alt="">
+      <div class="modal__body">
+        <span class="eyebrow" id="modal-category">Category</span>
+        <h2 id="modal-title">Dish</h2>
+        <p id="modal-details">Details</p>
+        <ul class="modal__facts">
+          <li>Portion: <strong id="modal-weight">–</strong></li>
+          <li>Price: <strong id="modal-price">–</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo">ZER<span>NO</span></a>
+        <p>Restaurant of Central Asian cuisine. Traditional recipes, warm hospitality and the taste of the Silk Road.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <ul>
+          <li>Mon – Thu: 10:00 – 23:00</li>
+          <li>Fri – Sun: 10:00 – 01:00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>12 Abay Avenue, Almaty</li>
+          <li><a href="tel:+77000000000">+7 700 000 00 00</a></li>
+          <li><a href="mailto:hello@zerno.kz">hello@zerno.kz</a></li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 ZERNO Restaurant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top button (shown by js/common.js) -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+</body>
+</html>

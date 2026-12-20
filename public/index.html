@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZERNO — restaurant of Central Asian cuisine">
+  <title>ZERNO — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER (same on every page) ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">ZER<span>NO</span></a>
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">🌙</button>
+        <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero__content">
+        <span class="eyebrow">Central Asian Cuisine</span>
+        <h1>Taste the Tradition of the Great Silk Road</h1>
+        <p>Plov from a real kazan, juicy shashlik from the grill and hot tea in a warm, friendly atmosphere.</p>
+        <div class="hero__buttons">
+          <a href="menu.html" class="btn">See Menu</a>
+          <a href="contact.html" class="btn btn--outline">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WELCOME ===== -->
+    <section class="section section--white">
+      <div class="container welcome">
+        <div class="welcome__image">
+          <img src="images/dishes.jpg" alt="Traditional dishes served at ZERNO">
+        </div>
+        <div class="welcome__text">
+          <span class="eyebrow">Welcome to ZERNO</span>
+          <h2>A Place Where Every Guest Is Family</h2>
+          <p>ZERNO is a restaurant inspired by the old teahouses of Central Asia. We cook with recipes passed down through generations, using fresh local products and real spices from the bazaar.</p>
+          <p>Whether it is a family dinner, a meeting with friends or a big celebration — we have a table for you.</p>
+          <a href="about.html" class="btn">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== POPULAR DISHES ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Chef's Choice</span>
+          <h2>Popular Dishes</h2>
+          <p>The dishes our guests order again and again.</p>
+        </div>
+
+        <div class="dishes">
+          <article class="dish-card">
+            <img src="images/plov.jpg" alt="Plov">
+            <div class="dish-card__body">
+              <h3>Tashkent Plov</h3>
+              <p>Rice cooked in a kazan with lamb, carrots, chickpeas and spices.</p>
+              <span class="price">3 200 ₸</span>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <img src="images/shashlik.jpg" alt="Shashlik">
+            <div class="dish-card__body">
+              <h3>Lamb Shashlik</h3>
+              <p>Marinated lamb grilled on charcoal, served with onions and fresh bread.</p>
+              <span class="price">2 800 ₸</span>
+            </div>
+          </article>
+
+          <article class="dish-card">
+            <img src="images/samsa.jpg" alt="Samsa">
+            <div class="dish-card__body">
+              <h3>Tandyr Samsa</h3>
+              <p>Crispy pastry with juicy meat filling, baked in a clay tandyr oven.</p>
+              <span class="price">900 ₸</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="center">
+          <a href="menu.html" class="btn">Full Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Why ZERNO</span>
+          <h2>What Makes Us Special</h2>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature__icon">🔥</div>
+            <h3>Real Kazan &amp; Tandyr</h3>
+            <p>We cook plov in a cast-iron kazan and bake bread in a clay tandyr — just like at home.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">🌿</div>
+            <h3>Fresh Products</h3>
+            <p>Meat, vegetables and herbs come from local farms every morning.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">🫖</div>
+            <h3>Tea Culture</h3>
+            <p>More than 15 kinds of tea, served the traditional way in a piala.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">🎉</div>
+            <h3>Celebrations</h3>
+            <p>Birthdays, weddings and corporate events for up to 120 guests.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Reviews</span>
+          <h2>What Our Guests Say</h2>
+        </div>
+
+        <div class="reviews">
+          <blockquote class="review">
+            <p>"The best plov I have eaten outside of Tashkent. Big portions and very friendly staff!"</p>
+            <cite>— Aigerim</cite>
+          </blockquote>
+          <blockquote class="review">
+            <p>"We celebrated my father's birthday here. Beautiful hall, delicious shashlik and great service."</p>
+            <cite>— Daniyar</cite>
+          </blockquote>
+          <blockquote class="review">
+            <p>"Cozy place with amazing tea. Samsa is always hot and crispy. I come here every week."</p>
+            <cite>— Madina</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="cta">
+      <div class="container">
+        <h2>Ready for a Delicious Evening?</h2>
+        <p>Book a table now and enjoy the taste of the Silk Road.</p>
+        <a href="contact.html" class="btn btn--outline">Reserve a Table</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="logo">ZER<span>NO</span></a>
+        <p>Restaurant of Central Asian cuisine. Traditional recipes, warm hospitality and the taste of the Silk Road.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <ul>
+          <li>Mon – Thu: 10:00 – 23:00</li>
+          <li>Fri – Sun: 10:00 – 01:00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>12 Abay Avenue, Almaty</li>
+          <li><a href="tel:+77000000000">+7 700 000 00 00</a></li>
+          <li><a href="mailto:hello@zerno.kz">hello@zerno.kz</a></li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 ZERNO Restaurant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top button (shown by js/common.js) -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+</body>
+</html>
