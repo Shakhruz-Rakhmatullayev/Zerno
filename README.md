@@ -2,6 +2,8 @@
 
 ZERNO is the website of a Central Asian restaurant in Almaty. Guests can browse the menu (search, filter, sort, dish details), look at the gallery and book a table online. Staff use a hidden admin page to see the bookings and to add or remove dishes. The site was built with HTML and CSS (Midterm 1), made interactive with vanilla JavaScript (Midterm 2), and now has its own **Node.js + Express server** and a **PostgreSQL database** (final project). The menu cards and the bookings are stored in the database, so they survive a server restart.
 
+**Live site:** https://zerno-five.vercel.app
+
 **Course:** Fundamentals of Web Technologies (CSS 2001) · **Stack:** HTML, CSS, vanilla JavaScript, Node.js, Express 5, PostgreSQL
 
 ---
@@ -30,7 +32,7 @@ You need **Node.js 20+** and **PostgreSQL** (Postgres.app on Mac, or the install
 
 1. **Get the code** and open the folder in a terminal:
    ```bash
-   git clone <our-repository-link>
+   git clone https://github.com/Shakhruz-Rakhmatullayev/Zerno.git
    cd Zerno
    ```
 2. **Install the packages** (Express, pg, dotenv go into `node_modules/`):
