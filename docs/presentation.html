@@ -75,6 +75,15 @@
   .closing h3 { color: var(--gold); font-size: 22px; margin-bottom: 14px; }
   .closing li { font-size: 20px; line-height: 1.5; margin: 0 0 10px 22px; }
   .closing .thanks { position: absolute; left: 80px; bottom: 56px; font-family: "Playfair Display", serif; font-size: 34px; color: #fff; }
+
+/* live site, longer route table */
+.title .live { margin-top: 10px; color: var(--gold); font-size: 18px; }
+.title .live b { color: #fff; font-weight: 600; }
+table.routes { font-size: 16px; }
+table.routes th { padding: 8px 18px; }
+table.routes td { padding: 7px 18px; }
+.slide .arch { margin-bottom: 22px; }
+.grid2 { gap: 16px 40px; }
 </style>
 </head>
 <body>
@@ -86,17 +95,18 @@
   <p class="lead">The website of a Central Asian restaurant: guests browse the menu and book a table online, staff manage dishes and bookings on an admin page.</p>
   <div class="team"><span>Shakhruz</span><span>Kairat</span><span>Altynbek</span><span>Bekbol</span><span>Zhadyra</span></div>
   <p class="meta">HTML · CSS · vanilla JavaScript · Node.js + Express · PostgreSQL</p>
+  <p class="live">Live at <b>zerno-five.vercel.app</b> · code on GitHub</p>
 </section>
 
 <!-- 2 · Live demo (2 min 30 s) -->
 <section class="slide">
-  <span class="eyebrow">Live demo · localhost:3000</span>
+  <span class="eyebrow">Live demo · zerno-five.vercel.app</span>
   <h2>What we will show</h2>
   <div class="steps">
     <div class="step"><b>1</b><h3>Menu from the database</h3><p>12 dishes load with <code>fetch("/api/dishes")</code>. Search, filter, sort and details still work.</p></div>
     <div class="step"><b>2</b><h3>Booking form</h3><p>Sent once wrong → messages and a <code>400</code> from the server. Sent once right → “Booking #… is saved”.</p></div>
-    <div class="step"><b>3</b><h3>Admin page</h3><p>The new booking appears in the list, read from the <code>bookings</code> table.</p></div>
-    <div class="step"><b>4</b><h3>Add a dish</h3><p>Added on the admin page → it appears on the Menu page. Still there after a server restart.</p></div>
+    <div class="step"><b>3</b><h3>Admin login</h3><p>Our own login page → the admin page. The new booking is there, read from the <code>bookings</code> table.</p></div>
+    <div class="step"><b>4</b><h3>Add a dish</h3><p>Added on the admin page → it appears on the Menu page. Saved in the online database, so it stays.</p></div>
   </div>
   <p class="note">Every Midterm 2 feature keeps working: burger, dark theme, FAQ, slider, modal, counter.</p>
   <div class="num">2</div>
@@ -105,21 +115,23 @@
 <!-- 3 · Under the hood: routes -->
 <section class="slide">
   <span class="eyebrow">Under the hood</span>
-  <h2>One server, five routes</h2>
+  <h2>One server, seven routes</h2>
   <div class="arch">
     <div class="box"><h3>Browser</h3><p>public/ — HTML, CSS, JS<br><code>fetch</code> + async/await</p></div>
     <div class="arrow">JSON</div>
-    <div class="box server"><h3>Node.js + Express</h3><p>server.js · validation<br>status codes</p></div>
+    <div class="box server"><h3>Node.js + Express</h3><p>server.js on <b>Vercel</b><br>validation · login</p></div>
     <div class="arrow">SQL $1, $2</div>
-    <div class="box"><h3>PostgreSQL</h3><p>database “zerno”<br>dishes · bookings</p></div>
+    <div class="box"><h3>PostgreSQL</h3><p>on <b>Neon</b> (online)<br>dishes · bookings</p></div>
   </div>
-  <table>
+  <table class="routes">
     <tr><th>Method</th><th>Route</th><th>What it does</th><th>Answer</th></tr>
     <tr><td>GET</td><td><code>/api/dishes</code></td><td>all menu cards</td><td>200</td></tr>
-    <tr><td>POST</td><td><code>/api/dishes</code></td><td>add a dish (admin)</td><td>201 / 400</td></tr>
-    <tr><td>DELETE</td><td><code>/api/dishes/:id</code></td><td>delete a dish (admin)</td><td>204 / 404</td></tr>
+    <tr><td>POST</td><td><code>/api/dishes</code></td><td>add a dish (admin)</td><td>201 / 400 / 401</td></tr>
+    <tr><td>DELETE</td><td><code>/api/dishes/:id</code></td><td>delete a dish (admin)</td><td>204 / 404 / 401</td></tr>
     <tr><td>POST</td><td><code>/api/bookings</code></td><td>save a booking from the form</td><td>201 / 400</td></tr>
-    <tr><td>GET</td><td><code>/api/bookings</code></td><td>list bookings (admin)</td><td>200</td></tr>
+    <tr><td>GET</td><td><code>/api/bookings</code></td><td>list bookings (admin)</td><td>200 / 401</td></tr>
+    <tr><td>POST</td><td><code>/api/login</code></td><td>check name + password → login cookie</td><td>204 / 401</td></tr>
+    <tr><td>POST</td><td><code>/api/logout</code></td><td>end the admin login</td><td>204</td></tr>
   </table>
   <div class="num">3</div>
 </section>
@@ -164,7 +176,8 @@
   <div class="grid2">
     <div class="item"><h3>Placeholders in every query</h3><p><code>WHERE id = $1</code> — visitor text is sent apart from the SQL, so it can never change the command (no SQL injection).</p></div>
     <div class="item"><h3>The server checks again</h3><p>Empty name, bad phone, past date or a price ≤ 0 → <code>400 { "error": "…" }</code>, even if someone skips the browser check.</p></div>
-    <div class="item"><h3>Password only in .env</h3><p>Settings come from <code>process.env</code>. <code>.env</code> and <code>node_modules/</code> are in <code>.gitignore</code>; GitHub has <code>.env.example</code>.</p></div>
+    <div class="item"><h3>Admin page behind a login</h3><p><code>admin.html</code> is in <code>views/</code>, not <code>public/</code>. Without the signed login cookie: login page or <code>401</code>.</p></div>
+    <div class="item"><h3>Secrets never in the code</h3><p>Read from <code>process.env</code>: <code>.env</code> on our computers, Vercel settings online. <code>.env</code> is in <code>.gitignore</code>.</p></div>
     <div class="item"><h3>Clear errors</h3><p>Database problems go to the terminal with <code>console.error</code>; the visitor gets a short <code>500</code> message. Visitor text is shown with <code>textContent</code>.</p></div>
   </div>
   <div class="num">5</div>
@@ -180,7 +193,8 @@
       <ul>
         <li>Connecting all three parts: browser, server and database</li>
         <li>Checking the same data twice — in the browser and on the server</li>
-        <li>Dates and time zones between JavaScript and PostgreSQL</li>
+        <li>Dates and time zones: the server online runs in UTC, so we use Almaty time</li>
+        <li>Keeping the admin page private once the site is online</li>
       </ul>
     </div>
     <div>
@@ -189,6 +203,7 @@
         <li>How a request travels: fetch → route → SQL → JSON → page</li>
         <li>Status codes, async/await and why we check response.ok</li>
         <li>Keeping secrets out of GitHub and stopping SQL injection</li>
+        <li>Putting a site online: GitHub → Vercel, database on Neon</li>
       </ul>
     </div>
   </div>
